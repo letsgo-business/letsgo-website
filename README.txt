@@ -1,4 +1,4 @@
-LETSGO V2.0 FLAT — Digital Technology & Business Solutions
+LETSGO V3.0 — PREMIUM HOMEPAGE / FLAT — Digital Technology & Business Solutions
 ==================================================
 Website statis multipage untuk letsgo.co.id. Tidak memerlukan npm, database, atau server backend untuk fitur utama.
 
@@ -14,9 +14,9 @@ CARA DEPLOY GITHUB PAGES
 5. Setelah deployment, uji setiap halaman dan WhatsApp pada desktop dan HP.
 
 STRUKTUR
-- index.html: homepage
-- style.css: seluruh design system, responsive layout
-- script.js: navigasi, filter, pencarian, estimator, brief
+- index.html: homepage premium, identitas bisnis, preview 5 kategori interaktif, kartu solusi dan alur konsultasi
+- style.css: seluruh design system, responsive layout, animasi CSS dan dukungan reduced motion
+- script.js: navigasi, filter, pencarian, estimator, brief, tab preview (keyboard arrows/Home/End), dan animasi scroll
 - catalog.js: 74 data produk/layanan (15+12+17+12+7+11)
 - catalog-*.html: 74 halaman detail fisik
 - services.html, services-*.html: katalog dan kategori

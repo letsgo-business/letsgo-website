@@ -73,3 +73,77 @@
   contact.addEventListener('submit',e=>{e.preventDefault();if(!contact.reportValidity())return;const f=new FormData(contact),i=data.catalog.find(i=>i.code===f.get('service'));if(!i)return;showWA(['Halo LetsGo, saya ingin berkonsultasi mengenai proyek digital.','','Nama: '+f.get('name'),'Perusahaan: '+(f.get('company')||'-'),'WhatsApp: '+f.get('phone'),'Email: '+(f.get('email')||'-'),'Layanan: '+i.name+' ('+i.code+')','Anggaran: '+f.get('budget'),'Target waktu: '+(f.get('deadline')||'-'),'','Kebutuhan: '+f.get('brief')].join('\n'))});
  }
 })();
+
+/* Homepage: accessible service-preview tabs and progressive scroll motion. */
+(() => {
+ const preview=document.getElementById('solution-preview');
+ if(!preview)return;
+ const tabs=Array.from(preview.querySelectorAll('[role="tab"]'));
+ const panels=Array.from(preview.querySelectorAll('[role="tabpanel"]'));
+ const caption=document.getElementById('preview-caption-text');
+ const detail=document.getElementById('preview-detail-link');
+ const captions={
+  website:['Website profesional untuk memperkuat identitas bisnis.','./services-website.html'],
+  application:['Aplikasi web atau mobile yang sesuai kebutuhan pengguna.','./services-application.html'],
+  business:['Sistem terintegrasi untuk mengelola operasional bisnis.','./services-business.html'],
+  automation:['Ilustrasi otomasi dan integrasi AI untuk workflow bisnis.','./services-automation.html'],
+  products:['Produk software dalam roadmap pengembangan LetsGo.','./products.html']
+ };
+ function activate(tab,focus=false){
+  const key=tab.dataset.preview;
+  if(!captions[key])return;
+  tabs.forEach(t=>{
+   const selected=t===tab;
+   t.setAttribute('aria-selected',String(selected));
+   t.tabIndex=selected?0:-1;
+   t.classList.toggle('is-active',selected);
+  });
+  panels.forEach(panel=>{
+   const active=panel.id===tab.getAttribute('aria-controls');
+   panel.hidden=!active;
+   panel.classList.remove('preview-enter');
+   if(active)panel.classList.add('preview-enter');
+  });
+  caption.textContent=captions[key][0];
+  detail.setAttribute('href',captions[key][1]);
+  if(focus)tab.focus();
+ }
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>activate(tab));
+  tab.addEventListener('keydown',event=>{
+   let next;
+   if(event.key==='ArrowRight')next=(i+1)%tabs.length;
+   else if(event.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;
+   else if(event.key==='Home')next=0;
+   else if(event.key==='End')next=tabs.length-1;
+   else return;
+   event.preventDefault();
+   activate(tabs[next],true);
+  });
+ });
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduce&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('motion-ready');
+  const elements=Array.from(document.querySelectorAll('[data-motion]'));
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     entry.target.classList.remove('motion-pending');
+     entry.target.classList.add('motion-visible');
+     observer.unobserve(entry.target);
+    }
+   });
+  },{threshold:.10,rootMargin:'0px 0px -28px 0px'});
+  elements.forEach(el=>{
+   if(el.getBoundingClientRect().top>window.innerHeight-35){
+    el.classList.add('motion-pending');
+    observer.observe(el);
+   }
+  });
+  // If focus enters an offscreen card, reveal immediately for keyboard users.
+  document.addEventListener('focusin',e=>{
+   const el=e.target.closest&&e.target.closest('[data-motion].motion-pending');
+   if(el){el.classList.remove('motion-pending');observer.unobserve(el);}
+  });
+ }
+})();
