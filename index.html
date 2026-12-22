@@ -11,8 +11,8 @@
   <meta property="og:url" content="https://letsgo.co.id/">
   <title>LetsGo — Website, App & Software Development</title>
   <link rel="icon" href="logo.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2.1">
+  <script src="script.js?v=2.1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media">
-        <div class="photo-placeholder" aria-hidden="true"><div class="placeholder-content"><span class="photo-ring">✦</span><span>Building Your Digital Future</span><small>Your business. Our technology.</small></div></div>
+        
         <img class="hero-photo" src="hero.jpg" alt="A smiling small business owner in a welcoming, bright workspace" fetchpriority="high" width="1200" height="800">
       </div>
       <div class="container hero-inner">
@@ -107,19 +107,20 @@
       </div>
     </section>
     <section id="contact" class="section contact">
-      <div class="container contact-panel"><div><h2>Ready to build your digital future?</h2><p>Tell us what you need. Let's find the right solution together.</p></div><a class="button white" href="https://wa.me/6281277842635" data-consultation>Start Your Project <span aria-hidden="true">→</span></a></div>
+      <div class="container contact-panel"><div><h2>Ready to build your digital future?</h2><p>Tell us what you need. Let's find the right solution together.</p><div class="contact-details"><a href="mailto:support@letsgo.co.id">support@letsgo.co.id</a><a href="https://wa.me/6281277842635">+62 812-7784-2635</a></div></div><a class="button white" href="https://wa.me/6281277842635" data-consultation>Start Your Project <span aria-hidden="true">→</span></a></div>
     </section>
   </main>
   <footer class="footer">
-    <div class="container footer-inner"><a class="brand" href="#home"><img src="logo.webp" alt="LetsGo" width="2048" height="682"></a><p>© <span id="year">2026</span> LetsGo. All rights reserved.</p><a href="#contact">Contact Us</a></div>
+    <div class="container footer-inner"><a class="brand" href="#home"><img src="logo.webp" alt="LetsGo" width="2048" height="682"></a><p>© <span id="year">2026</span> LetsGo. All rights reserved.</p><a href="mailto:support@letsgo.co.id">support@letsgo.co.id</a></div>
   </footer>
   <a class="floating-contact" href="https://wa.me/6281277842635" aria-label="Chat with LetsGo on WhatsApp" title="Chat with us"><span class="line-icon" data-icon="chat" aria-hidden="true"></span></a>
   <dialog id="inquiry-dialog" aria-labelledby="dialog-title">
-    <form id="inquiry-form"><button class="close-dialog" type="button" aria-label="Close">×</button><h2 id="dialog-title">Let's discuss your project</h2><p id="dialog-description">Tell us a little about your needs. We'll open WhatsApp with your message.</p>
+    <form id="inquiry-form"><button class="close-dialog" type="button" aria-label="Close">×</button><h2 id="dialog-title">Let's discuss your project</h2><p id="dialog-description">Tell us about your project and choose WhatsApp or email to contact our team.</p>
       <label for="client-name">Your name</label><input id="client-name" name="name" autocomplete="name" required placeholder="Your name">
+      <label for="client-email">Your email (optional)</label><input type="email" id="client-email" name="email" autocomplete="email" placeholder="you@example.com">
       <label for="client-service">What do you need?</label><select id="client-service" name="service"><option>Website Development</option><option>Application Development</option><option>Business Systems</option><option>AI & Automation</option><option>Digital Products</option><option>UMKM Landing Page Program</option><option>Other / Not sure yet</option></select>
       <label for="client-message">Tell us about your business or idea</label><textarea id="client-message" name="message" rows="4" placeholder="A short description of your project"></textarea>
-      <button class="button primary" type="submit">Continue to WhatsApp →</button><p class="form-note">No payment or commitment is required. Program availability and final project costs will be confirmed with you.</p>
+      <div class="inquiry-actions"><button class="button whatsapp-button" type="submit" name="channel" value="whatsapp"><span class="line-icon" data-icon="chat" aria-hidden="true"></span> WhatsApp</button><button class="button email-button" type="submit" name="channel" value="email"><span class="line-icon" data-icon="mail" aria-hidden="true"></span> Send via Email</button></div><p class="channel-note">Your message will open in WhatsApp or your email app for you to send.</p><p class="form-note">No payment or commitment is required. Program availability and final project costs will be confirmed with you.</p>
     </form>
   </dialog>
 </body>
